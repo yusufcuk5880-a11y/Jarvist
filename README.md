@@ -1,0 +1,2 @@
+# Jarvist
+Türkçe ses özelliği
