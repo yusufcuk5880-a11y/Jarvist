@@ -1,2 +1,953 @@
-index.html
-index.html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+GitHub Pages source saved<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b16;color:#00eaff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:20px}
+h1{letter-spacing:5px;text-shadow:0 0 18px #00eaff}
+.panel{max-width:480px;margin:25px auto;padding:22px;border:1px solid #00eaff;border-radius:20px;background:#081728;box-shadow:0 0 25px #003c55}
+.arc{width:145px;height:145px;border:5px solid #00eaff;border-radius:50%;margin:22px auto;display:grid;place-items:center;font-size:36px;box-shadow:0 0 30px #00eaff;animation:glow 2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 45px #00eaff}}
+button{background:#00eaff;color:#00111c;border:0;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:bold;margin:6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #00eaff;background:#020914;color:white;font-size:16px}
+#chat{color:white;text-align:left;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{color:#9bbbc9;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="panel">
+  <div class="arc">◉</div>
+  <p id="status">Sistem hazır, efendim.</p>
+  <button onclick="listen()">🎙️ Konuş</button>
+  <button onclick="speak('Sistemler çevrimiçi efendim.')">🔊 Ses testi</button>
+  <hr>
+  <div id="chat">JARVIS: Merhaba efendim! Size nasıl yardımcı olabilirim?</div>
+  <br>
+  <input id="message" placeholder="JARVIS'e mesaj yaz...">
+  <button onclick="send()">Gönder</button>
+  <p class="small">JARVIS • Türkçe arayüz</p>
+</div>
+<script>
+function speak(text){
+  if(!("speechSynthesis" in window)){document.getElementById("status").textContent="Ses sistemi desteklenmiyor.";return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=0.95;
+  speechSynthesis.speak(u);
+  document.getElementById("status").textContent="JARVIS konuşuyor...";
+  u.onend=()=>document.getElementById("status").textContent="Sistem hazır.";
+}
+function send(){
+  const input=document.getElementById("message"),text=input.value.trim();if(!text)return;
+  const q=text.toLocaleLowerCase("tr-TR");let answer;
+  if(q.includes("merhaba")||q.includes("selam"))answer="Merhaba efendim. Sizi yeniden görmek güzel.";
+  else if(q.includes("adın")||q.includes("kimsin"))answer="Ben JARVIS, kişisel asistanınız.";
+  else if(q.includes("saat"))answer="Şu an saat "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  else if(q.includes("tarih"))answer="Bugünün tarihi "+new Date().toLocaleDateString("tr-TR");
+  else if(q.includes("nasılsın"))answer="Sistemlerim gayet iyi efendim.";
+  else if(q.includes("teşekkür"))answer="Her zaman hizmetinizdeyim efendim.";
+  else answer="Mesajınızı aldım efendim. Daha akıllı cevaplar için ayrıca yapay zekâ bağlantısı eklenmesi gerekiyor.";
+  document.getElementById("chat").textContent="SİZ: "+text+"\n\nJARVIS: "+answer;
+  input.value="";speak(answer);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById("status").textContent="Bu tarayıcı ses tanımayı desteklemiyor. Mesaj yazarak deneyin.";return;}
+  const rec=new SR();rec.lang="tr-TR";
+  rec.onstart=()=>document.getElementById("status").textContent="Dinliyorum efendim...";
+  rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send();};
+  rec.onerror=()=>document.getElementById("status").textContent="Mikrofon iznini kontrol edin.";
+  rec.start();
+}
+</script>
+</body>
+</html>
+
